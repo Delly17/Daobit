@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Accueil • Delmoney</title>
+  <meta name="description" content="Delmoney — Plateforme statique de croissance économique avec inscription et paiement par Airtel Money (RDC)." />
+  <link rel="stylesheet" href="style/styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="logo"><b>D$</b></span>
+        <span>Delmoney$</span>
+      </a>
+      <div class="menu">
+        <a href="index.html">Accueil</a>
+        <a href="register.html">Inscription</a>
+        <a href="payment.html">Paiement</a>
+        <a href="dashboard.html">Tableau (Local)</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a class="btn" href="register.html">Commencer</a>
+    </div>
+  </nav>
+  <main class="container">
+    
+<section class="hero">
+  
+  <div>
+    <img src="image/95c5b112673f27098b60129270ad53a6.jpg" alt="" style="width: 220px; height: 280px;">
+    <h1>Faites grandir vos revenus avec <span class="kbd">Delmoney$</span></h1>
+    <p>Plateforme <b style="color: rgb(253, 170, 14);">basé à Paris dans la seine et marne (France) Creer en 2024 Par François Mitterand (ancien president français)</b> conçue pour la croissance économique de votre communauté. Les utilisateurs s’inscrivent par email et valident leur adhésion par un <b style="color: rgb(236, 13, 180);">
+      1.paiement T-mobile (USA)⭐⭐⭐<br> 
+      2.Paiement via Free Mobile (France)⭐⭐⭐<br>
+      3.Paiement via Vodacom (Afrique du sud)⭐⭐⭐<br> 
+      4.Airtel Money (RDC)⭐⭐⭐<br>
+      5.Paiement via MTN (Uganda)⭐⭐⭐<br> 
+      6.Paiement via Globacom (Nigeria)⭐⭐<br>
+      7.Paiement via Airtel (Tanzanie)⭐⭐⭐</b>.</p>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+      <img src="image/0e4ba62272b27f16c613af53e25c84ee.jpg" alt="" style="width: 240px; height: 290px;">
+      <a class="btn primary" href="register.html">S’inscrire maintenant</a>
+      <a class="btn" href="payment.html">Déjà inscrit ? Payer</a>
+    </div>
+    <div class="notice" style="margin-top:12px">
+      <b>Important :</b> Ce site est <i>statique</i>. Aucun traitement serveur n’est effectué. Les données sont conservées <b>localement</b> dans votre navigateur (localStorage).
+    </div>
+  </div>
+  <div class="grid cards">
+    <div class="card"><h3>Inscription simple</h3><p>Nom, email, mot de passe. C’est tout. Validation par paiement.</p></div>
+    <div class="card"><h3>Paiement Airtel RDC</h3><p>Envoyez les frais d’inscription en <b><span id="fee">…</span></b> sur le numéro <b id="airtel">…</b>.</p></div>
+    <div class="card"><h3>Tableau local</h3><p>Un tableau vous permet de consulter les inscriptions (uniquement sur votre appareil).</p></div>
+  </div>
+</section>
+<section class="grid cards" style="margin-top:16px">
+  <div class="card"><h3>Transparence</h3><p>Aucun abonnement caché. Un <b>paiement unique</b> pour activer votre compte.</p></div>
+  <div class="card"><h3>Sécurité</h3><p>Les mots de passe sont hachés côté client (SHA‑256) avant stockage local.</p></div>
+  <div class="card"><h3>Déploiement facile</h3><p>Hébergez gratuitement sur <span class="kbd">GitHub Pages</span>, <span class="kbd">Netlify</span> ou autre.</p></div>
+</section>
+
+  </main>
+  <footer class="footer">
+    © <span id="y"></span> Delmoney. Statique, sans serveur. — Besoin d’aide ? Écrivez-nous.
+  </footer>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

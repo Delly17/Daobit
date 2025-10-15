@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tableau local • Delmoney</title>
+  <meta name="description" content="Delmoney — Plateforme statique de croissance économique avec inscription et paiement par Airtel Money (RDC)." />
+  <link rel="stylesheet" href="style/styles.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="logo"><b>D$</b></span>
+        <span>Delmoney$</span>
+      </a>
+      <div class="menu">
+        <a href="index.html">Accueil</a>
+        <a href="register.html">Inscription</a>
+        <a href="payment.html">Paiement</a>
+        <a href="dashboard.html">Tableau (Local)</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a class="btn" href="register.html">Commencer</a>
+    </div>
+  </nav>
+  <main class="container">
+    
+<h2>Inscriptions (stockées dans votre navigateur)</h2>
+<div class="card" style="overflow:auto">
+  <table id="users-table">
+    <thead><tr><th>Nom</th><th>Email</th><th>Payé</th><th>Transaction</th><th>Créé</th><th style="color: gold;">solde$</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+<p class="help notice">Ces données ne quittent pas votre appareil. Pour un vrai back‑office multi‑utilisateurs, ajoutez plus tard un serveur (ex: Node.js + base de données).</p>
+
+  </main>
+  <footer class="footer">
+    © <span id="y"></span> Delmoney. Statique, sans serveur. — Besoin d’aide ? Écrivez-nous.
+  </footer>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+(function(){
+  const user = JSON.parse(localStorage.getItem('currentUser'));
+  if(!user){
+    document.body.innerHTML = "<h2>Aucun utilisateur trouvé. Veuillez vous inscrire.</h2>";
+    return;
+  }
+
+  const nameEl = document.querySelector('#username');
+  const balanceEl = document.querySelector('#balance');
+
+  const startAmount = 30;
+  const ratePerDay = 0.5;
+  const now = Date.now();
+  const daysPassed = Math.floor((now - user.createdAt) / (1000 * 60 * 60 * 24));
+
+  const currentBalance = startAmount + (daysPassed * ratePerDay);
+
+  nameEl.textContent = user.name;
+  balanceEl.textContent = `$${currentBalance.toFixed(2)}`;
+})();
+
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Confirmation • Delmoney</title>
+  <meta name="description" content="Delmoney — Plateforme statique de croissance économique avec inscription et paiement par Airtel Money (RDC)." />
+  <link rel="stylesheet" href="style/styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="logo"><b>D$</b></span>
+        <span>Delmoney$</span>
+      </a>
+      <div class="menu">
+        <a href="index.html">Accueil</a>
+        <a href="register.html">Inscription</a>
+        <a href="payment.html">Paiement</a>
+        <a href="dashboard.html">Tableau (Local)</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a class="btn" href="register.html">Commencer</a>
+    </div>
+  </nav>
+  <main class="container">
+    
+<div class="card">
+  <h2>Merci 🎉</h2>
+  <p>Votre paiement a été enregistré <i>localement</i>. Conservez votre ID de transaction pour tout contrôle manuel.</p>
+  <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn" href="dashboard.html">Voir mon statut</a>
+    <a class="btn" href="index.html">Retour à l’accueil</a>
+  </div>
+</div>
+
+  </main>
+  <footer class="footer">
+    © <span id="y"></span> Delmoney. Statique, sans serveur. — Besoin d’aide ? Écrivez-nous.
+  </footer>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inscription • Delmoney</title>
+  <meta name="description" content="Delmoney — Plateforme statique de croissance économique avec inscription et paiement par Airtel Money (RDC)." />
+  <link rel="stylesheet" href="style/styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="logo"><b>D$</b></span>
+        <span>Delmoney$</span>
+      </a>
+      <div class="menu">
+        <a href="index.html">Accueil</a>
+        <a href="register.html">Inscription</a>
+        <a href="payment.html">Paiement</a>
+        <a href="dashboard.html">Tableau (Local)</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a class="btn" href="register.html">Commencer</a>
+    </div>
+  </nav>
+  <main class="container">
+    
+<h2>Créer un compte</h2>
+<form id="register-form" class="form card" autocomplete="off">
+  <div class="input">
+    <label>Nom complet</label>
+    <input name="name" placeholder="Ex. Delly Lehani" required />
+  </div>
+  <div class="input">
+    <label>Email</label>
+    <input name="email" type="email" placeholder="vous@exemple.com" required />
+  </div>
+  <div class="input">
+    <label>Mot de passe</label>
+    <input name="password" type="password" placeholder="••••••••" minlength="6" required />
+    <div class="help">6 caractères minimum.</div>
+  </div>
+  <button class="btn primary" type="submit">S’inscrire</button>
+  <div class="help">En continuant, vous acceptez nos conditions d’utilisation.</div>
+</form>
+<div class="card">
+  <p>Déjà inscrit ? Passez directement au <a href="payment.html">paiement</a>.</p>
+</div>
+
+  </main>
+  <footer class="footer">
+    © <span id="y"></span> Delmoney. Statique, sans serveur. — Besoin d’aide ? Écrivez-nous.
+  </footer>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    document.getElementById('signup-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    // Hash basique pour mot de passe (pas sécurisé mais simple pour démo)
+    const passhash = btoa(password);
+
+    // Création de l'objet utilisateur
+    const user = {
+        name: name,
+        email: email,
+        passhash: passhash,
+        paid: false,
+        txid: null,
+        createdAt: Date.now(),
+        balance: 30,
+        lastUpdate: Date.now()
+    };
+
+    // Sauvegarde dans localStorage
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+    users.push(user);
+    localStorage.setItem('users', JSON.stringify(users));
+
+    alert('Inscription réussie ! Vous avez 30$ dans votre compte.');
+    window.location.href = 'dashboard.html'; // Redirection vers tableau de bord
+});
+
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
